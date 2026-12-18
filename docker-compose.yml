@@ -1,0 +1,20 @@
+name: hadouch-academy-frontend
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev # Vite HMR; for production: docker build --target prod --build-arg VITE_API_URL=... .
+    container_name: hadouch_academy_web
+    ports:
+      - "${WEB_PORT:-5175}:5173"
+    environment:
+      # read by the browser, so it must be reachable from the host
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:3002/api}
+      # file watching on Windows/macOS bind mounts
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
