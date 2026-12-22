@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# Hadouch Academy — Web app
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 · Vite · Tailwind 4 · Redux Toolkit. Design taken from the Google AI Studio prototype.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cp .env.example .env   # VITE_API_URL=http://localhost:3002/api
+npm install
+npm run dev            # http://localhost:5175
+npm run build          # type-check + production bundle in dist/
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Structure
+
+```
+src/
+  App.tsx              page switching (URL hash: #overview #courses #contact #portal), data loading
+  api/client.ts        axios instance + error mapping
+  app/store.ts         Redux store (session); token persisted in localStorage
+  features/auth/       auth slice: sign in / restore on reload / sign out (auto on 401)
+  lib/format.ts        apiRequest() (unwraps the API envelope), file download, formatters
+  components/          LandingView, CatalogView, ContactView, PortalLoginView (sign in + registration), PortalWorkspace, DirectorPanel (administration) …
+  i18n/translations.ts EN / FR / AR (RTL) dictionaries; choice remembered
+  config/academy.ts    the center's address, phone, e-mail, Instagram, map location (fill in!)
+  types/academy.ts     API contract (same file as the backend's common/types/academy.ts)
+public/images/         campus photos; courses/ = course photos (Unsplash)
+```
+
+`PortalWorkspace`, `PortalLoginView`, `ContactView` and the Google Maps block are lazy-loaded, so visitors of the
+landing page don't download the portal.
+
+Google Maps: set `VITE_GOOGLE_MAPS_API_KEY`, or `GOOGLE_MAPS_API_KEY` on the backend (served by `/api/maps-config`).

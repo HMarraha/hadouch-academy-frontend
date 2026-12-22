@@ -14,13 +14,17 @@
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^9.6.0",
     "@reduxjs/toolkit": "^2.16.0",
+    "@vis.gl/react-google-maps": "^1.10.2",
     "axios": "^1.22.0",
+    "lucide-react": "^1.95.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-redux": "^9.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/google.maps": "^3.67.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
